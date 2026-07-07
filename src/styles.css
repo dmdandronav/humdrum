@@ -1,0 +1,155 @@
+:root {
+  /* Dark stage — near-black with a warm spotlight and one accent per lane */
+  --bg: oklch(15% 0.015 275);
+  --surface: oklch(19% 0.02 275);
+  --ink: oklch(95% 0.01 90);
+  --ink-dim: oklch(68% 0.02 275);
+  --line: oklch(30% 0.02 275);
+
+  --key: oklch(78% 0.15 200);    /* cool cyan */
+  --chord: oklch(80% 0.17 85);   /* warm amber — the melody lane */
+  --tempo: oklch(74% 0.16 330);  /* magenta */
+  --stop: oklch(66% 0.19 25);
+
+  --display: 'Fraunces', Georgia, serif;
+  --mono: 'Space Grotesk', ui-monospace, monospace;
+
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--mono);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+.stage {
+  position: relative;
+  min-height: 100vh;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 48px 24px 80px;
+}
+
+/* warm spotlight wash from top */
+.spotlight {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(70% 45% at 50% -5%, oklch(30% 0.06 85 / 0.55), transparent 70%),
+    radial-gradient(50% 40% at 80% 10%, oklch(28% 0.05 330 / 0.25), transparent);
+}
+
+.masthead { text-align: center; margin-bottom: 36px; }
+.wordmark {
+  font-family: var(--display);
+  font-weight: 900;
+  font-size: clamp(3rem, 1rem + 10vw, 7rem);
+  letter-spacing: 0.02em;
+  margin: 0;
+  line-height: 0.9;
+  background: linear-gradient(180deg, var(--ink), oklch(80% 0.17 85));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.tagline {
+  font-family: var(--display);
+  font-style: italic;
+  font-size: 1.15rem;
+  color: var(--ink-dim);
+  margin: 8px 0 0;
+}
+
+/* readouts */
+.readouts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-bottom: 22px;
+}
+.card {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-top: 2px solid var(--lane, var(--line));
+  border-radius: 12px;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-height: 96px;
+  justify-content: center;
+}
+.card--key { --lane: var(--key); }
+.card--chord { --lane: var(--chord); }
+.card--tempo { --lane: var(--tempo); }
+.card__label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--ink-dim);
+}
+.card__value {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(1.6rem, 1rem + 3vw, 2.6rem);
+  color: var(--lane, var(--ink));
+  line-height: 1.05;
+}
+.card__sub { font-size: 12px; color: var(--ink-dim); letter-spacing: 0.05em; }
+
+/* pitch curve */
+.pitch-curve {
+  width: 100%;
+  height: auto;
+  display: block;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  margin-bottom: 24px;
+}
+
+/* controls */
+.controls {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.btn {
+  font-family: var(--mono);
+  font-size: 15px;
+  font-weight: 500;
+  padding: 13px 26px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: transform var(--ease) 180ms, filter var(--ease) 180ms, background 180ms;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn--primary {
+  background: var(--chord);
+  color: oklch(20% 0.05 85);
+  box-shadow: 0 6px 24px oklch(80% 0.17 85 / 0.35);
+}
+.btn--ghost {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--line);
+}
+.btn--ghost:hover { border-color: var(--key); }
+.btn--stop { background: var(--stop); color: oklch(18% 0.05 25); }
+
+.error { text-align: center; color: var(--stop); margin-top: 18px; font-size: 14px; }
+.hint { text-align: center; color: var(--ink-dim); margin-top: 18px; font-size: 14px; }
+
+@media (max-width: 620px) {
+  .readouts { grid-template-columns: 1fr; }
+}
