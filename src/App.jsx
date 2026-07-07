@@ -54,6 +54,7 @@ export default function App() {
   }
 
   async function startMic() {
+    teardown(); // dispose any previous band/stream so restarts don't stack audio
     setError('');
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
@@ -86,6 +87,7 @@ export default function App() {
   }
 
   async function startDemo() {
+    teardown(); // dispose any previous band/stream so restarts don't stack audio
     setError('');
     const { frames, bpm } = buildDemoMelody();
     trackerRef.current = createTracker();
@@ -111,6 +113,7 @@ export default function App() {
       if (i < frames.length) {
         rafRef.current = requestAnimationFrame(loop);
       } else {
+        bandRef.current?.stop(); // otherwise the band loops the last chord forever
         setStatus('idle-done');
       }
     };
